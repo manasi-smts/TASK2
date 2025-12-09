@@ -1,7 +1,7 @@
 package task2.IntershipTask2.controller;
 
 import org.springframework.web.bind.annotation.*;
-import task2.IntershipTask2.entity.Student;
+import task2.IntershipTask2.dto.StudentDTO;
 import task2.IntershipTask2.services.StudentService;
 
 import java.util.List;
@@ -17,28 +17,35 @@ public class StudentController {
     }
 
     @PostMapping
-    public Student create(@RequestBody Student s) {
-        return service.save(s);
+    public StudentDTO create(@RequestBody StudentDTO dto) {
+        return service.save(dto);
     }
 
     @GetMapping
-    public List<Student> getAll() {
+    public List<StudentDTO> getAll() {
         return service.getAll();
     }
 
     @GetMapping("/{id}")
-    public Student getOne(@PathVariable Long id) {
+    public StudentDTO getOne(@PathVariable Long id) {
         return service.getById(id);
     }
 
     @PutMapping("/{id}")
-    public Student update(@PathVariable Long id, @RequestBody Student s) {
-        return service.update(id, s);
+    public StudentDTO update(@PathVariable Long id, @RequestBody StudentDTO dto) {
+        return service.update(id, dto);
     }
 
     @DeleteMapping("/{id}")
     public String delete(@PathVariable Long id) {
         service.delete(id);
-        return "Deleted ID: " + id;
+        return "Deleted: " + id;
+    }
+
+    @GetMapping("/filter")
+    public List<StudentDTO> filter(
+            @RequestParam(required = false) String department,
+            @RequestParam(required = false) Integer year) {
+        return service.filter(department, year);
     }
 }
